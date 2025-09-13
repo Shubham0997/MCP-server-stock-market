@@ -1,0 +1,768 @@
+{
+    "tools": [
+      {
+        "name": "get_market_status_base",
+        "description": "Get the current market status of NSE India including whether the market is open or closed",
+        "parameters": {
+          "type": "object",
+          "properties": {},
+          "required": []
+        },
+        "endpoint": "/",
+        "method": "GET",
+        "tags": ["Base"]
+      },
+      {
+        "name": "get_swagger_specification",
+        "description": "Get the OpenAPI specification for the NSE India API documentation",
+        "parameters": {
+          "type": "object",
+          "properties": {},
+          "required": []
+        },
+        "endpoint": "/api/v1/swagger.json",
+        "method": "GET",
+        "tags": ["Base"]
+      },
+      {
+        "name": "get_glossary",
+        "description": "Get the glossary of NSE India containing financial terms and definitions",
+        "parameters": {
+          "type": "object",
+          "properties": {},
+          "required": []
+        },
+        "endpoint": "/api/glossary",
+        "method": "GET",
+        "tags": ["Common"]
+      },
+      {
+        "name": "get_market_status",
+        "description": "Get the current market status of NSE India including whether the market is open or closed",
+        "parameters": {
+          "type": "object",
+          "properties": {},
+          "required": []
+        },
+        "endpoint": "/api/marketStatus",
+        "method": "GET",
+        "tags": ["Common"]
+      },
+      {
+        "name": "get_market_turnover",
+        "description": "Get the current market turnover data for NSE India",
+        "parameters": {
+          "type": "object",
+          "properties": {},
+          "required": []
+        },
+        "endpoint": "/api/marketTurnover",
+        "method": "GET",
+        "tags": ["Common"]
+      },
+      {
+        "name": "get_equity_master",
+        "description": "Get the complete equity master list containing all listed securities on NSE",
+        "parameters": {
+          "type": "object",
+          "properties": {},
+          "required": []
+        },
+        "endpoint": "/api/equityMaster",
+        "method": "GET",
+        "tags": ["Common"]
+      },
+      {
+        "name": "get_holidays",
+        "description": "Get the holiday calendar for NSE India - either trading holidays or clearing holidays",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": ["trading", "clearing"],
+              "description": "Holiday list for trading or clearing"
+            }
+          },
+          "required": ["type"]
+        },
+        "endpoint": "/api/holidays",
+        "method": "GET",
+        "tags": ["Common"]
+      },
+      {
+        "name": "get_circulars",
+        "description": "Get NSE India circulars - either all circulars or latest circulars only",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "isLatest": {
+              "type": "boolean",
+              "description": "Boolean value to get latest circulars",
+              "default": false
+            }
+          },
+          "required": []
+        },
+        "endpoint": "/api/circulars",
+        "method": "GET",
+        "tags": ["Common"]
+      },
+      {
+        "name": "get_merged_daily_reports",
+        "description": "Get merged daily reports for different market segments",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "key": {
+              "type": "string",
+              "enum": ["capital", "derivatives", "debt"],
+              "description": "Key for merged daily reports"
+            }
+          },
+          "required": ["key"]
+        },
+        "endpoint": "/api/mergedDailyReports",
+        "method": "GET",
+        "tags": ["Common"]
+      },
+      {
+        "name": "get_all_indices",
+        "description": "Get all NSE indices with their current values and details",
+        "parameters": {
+          "type": "object",
+          "properties": {},
+          "required": []
+        },
+        "endpoint": "/api/allIndices",
+        "method": "GET",
+        "tags": ["Common"]
+      },
+      {
+        "name": "get_index_names",
+        "description": "Get all NSE index names without detailed data",
+        "parameters": {
+          "type": "object",
+          "properties": {},
+          "required": []
+        },
+        "endpoint": "/api/indexNames",
+        "method": "GET",
+        "tags": ["Common"]
+      },
+      {
+        "name": "get_all_symbols",
+        "description": "Get all NSE equity symbols as a list",
+        "parameters": {
+          "type": "object",
+          "properties": {},
+          "required": []
+        },
+        "endpoint": "/api/allSymbols",
+        "method": "GET",
+        "tags": ["Common"]
+      },
+      {
+        "name": "get_equity_details",
+        "description": "Get detailed information about a specific equity symbol including price, volume, market cap, etc.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "symbol": {
+              "type": "string",
+              "description": "NSE Symbol of the Equity"
+            }
+          },
+          "required": ["symbol"]
+        },
+        "endpoint": "/api/equity/{symbol}",
+        "method": "GET",
+        "tags": ["Equity"]
+      },
+      {
+        "name": "get_equity_series",
+        "description": "Get series information for a specific equity symbol",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "symbol": {
+              "type": "string",
+              "description": "NSE Symbol of the Equity"
+            }
+          },
+          "required": ["symbol"]
+        },
+        "endpoint": "/api/equity/series/{symbol}",
+        "method": "GET",
+        "tags": ["Equity"]
+      },
+      {
+        "name": "get_equity_trade_info",
+        "description": "Get trade information for a specific equity symbol including buy/sell orders, circuit limits, etc.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "symbol": {
+              "type": "string",
+              "description": "NSE Symbol of the Equity"
+            }
+          },
+          "required": ["symbol"]
+        },
+        "endpoint": "/api/equity/tradeInfo/{symbol}",
+        "method": "GET",
+        "tags": ["Equity"]
+      },
+      {
+        "name": "get_equity_corporate_info",
+        "description": "Get corporate information for a specific equity symbol including company details, board members, etc.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "symbol": {
+              "type": "string",
+              "description": "NSE Symbol of the Equity"
+            }
+          },
+          "required": ["symbol"]
+        },
+        "endpoint": "/api/equity/corporateInfo/{symbol}",
+        "method": "GET",
+        "tags": ["Equity"]
+      },
+      {
+        "name": "get_equity_options",
+        "description": "Get options chain data for a specific equity symbol",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "symbol": {
+              "type": "string",
+              "description": "NSE Symbol of the Equity"
+            }
+          },
+          "required": ["symbol"]
+        },
+        "endpoint": "/api/equity/options/{symbol}",
+        "method": "GET",
+        "tags": ["Equity"]
+      },
+      {
+        "name": "get_equity_intraday",
+        "description": "Get intraday trading data for a specific equity symbol with optional pre-open data",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "symbol": {
+              "type": "string",
+              "description": "NSE Symbol of the Equity"
+            },
+            "preOpen": {
+              "type": "boolean",
+              "description": "Boolean to get preOpen data",
+              "default": false
+            }
+          },
+          "required": ["symbol"]
+        },
+        "endpoint": "/api/equity/intraday/{symbol}",
+        "method": "GET",
+        "tags": ["Equity"]
+      },
+      {
+        "name": "get_equity_historical",
+        "description": "Get historical price data for a specific equity symbol within a date range",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "symbol": {
+              "type": "string",
+              "description": "NSE Symbol of the Equity"
+            },
+            "dateStart": {
+              "type": "string",
+              "format": "date",
+              "description": "Start date to pull historical data (format: YYYY-MM-DD)"
+            },
+            "dateEnd": {
+              "type": "string",
+              "format": "date",
+              "description": "End date to pull historical data (format: YYYY-MM-DD)"
+            }
+          },
+          "required": ["symbol"]
+        },
+        "endpoint": "/api/equity/historical/{symbol}",
+        "method": "GET",
+        "tags": ["Equity"]
+      },
+      {
+        "name": "get_index_details",
+        "description": "Get detailed information about a specific NSE index",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "indexSymbol": {
+              "type": "string",
+              "description": "NSE index symbol"
+            }
+          },
+          "required": ["indexSymbol"]
+        },
+        "endpoint": "/api/index/{indexSymbol}",
+        "method": "GET",
+        "tags": ["Index"]
+      },
+      {
+        "name": "get_index_options",
+        "description": "Get options chain data for a specific NSE index",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "indexSymbol": {
+              "type": "string",
+              "description": "NSE index symbol"
+            }
+          },
+          "required": ["indexSymbol"]
+        },
+        "endpoint": "/api/index/options/{indexSymbol}",
+        "method": "GET",
+        "tags": ["Index"]
+      },
+      {
+        "name": "get_commodity_options",
+        "description": "Get options chain data for a specific commodity",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "commoditySymbol": {
+              "type": "string",
+              "description": "NSE commodity symbol"
+            }
+          },
+          "required": ["commoditySymbol"]
+        },
+        "endpoint": "/api/commodity/options/{commoditySymbol}",
+        "method": "GET",
+        "tags": ["Commodity"]
+      },
+      {
+        "name": "get_index_intraday",
+        "description": "Get intraday trading data for a specific NSE index with optional pre-open data",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "indexSymbol": {
+              "type": "string",
+              "description": "NSE index symbol"
+            },
+            "preOpen": {
+              "type": "boolean",
+              "description": "Boolean to get preOpen data",
+              "default": false
+            }
+          },
+          "required": ["indexSymbol"]
+        },
+        "endpoint": "/api/index/intraday/{indexSymbol}",
+        "method": "GET",
+        "tags": ["Index"]
+      },
+      {
+        "name": "get_index_historical",
+        "description": "Get historical data for a specific NSE index within a date range",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "indexSymbol": {
+              "type": "string",
+              "description": "NSE Index Symbol of the Equity"
+            },
+            "dateStart": {
+              "type": "string",
+              "format": "date",
+              "description": "Start date to pull historical data (format: YYYY-MM-DD)"
+            },
+            "dateEnd": {
+              "type": "string",
+              "format": "date",
+              "description": "End date to pull historical data (format: YYYY-MM-DD)"
+            }
+          },
+          "required": ["indexSymbol", "dateStart", "dateEnd"]
+        },
+        "endpoint": "/api/index/historical/{indexSymbol}",
+        "method": "GET",
+        "tags": ["Index"]
+      },
+      {
+        "name": "get_gainers_and_losers",
+        "description": "Get gainers and losers of the specific index",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "indexSymbol": {
+              "type": "string",
+              "description": "NSE index symbol"
+            }
+          },
+          "required": ["indexSymbol"]
+        },
+        "endpoint": "/api/gainersAndLosers/{indexSymbol}",
+        "method": "GET",
+        "tags": ["Helpers"]
+      },
+      {
+        "name": "get_most_active_equities",
+        "description": "Get most active equities of the specific index",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "indexSymbol": {
+              "type": "string",
+              "description": "NSE index symbol"
+            }
+          },
+          "required": ["indexSymbol"]
+        },
+        "endpoint": "/api/mostActive/{indexSymbol}",
+        "method": "GET",
+        "tags": ["Helpers"]
+      },
+      {
+        "name": "zerodha_login",
+        "description": "Start Zerodha authentication process by generating login URL",
+        "parameters": {
+          "type": "object",
+          "properties": {},
+          "required": []
+        },
+        "endpoint": "/zerodha/login-url",
+        "method": "GET",
+        "tags": ["Zerodha"]
+      },
+          {
+      "name": "zerodha_auth_status",
+      "description": "Check if user is authenticated with Zerodha",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      },
+      "endpoint": "/zerodha/status",
+      "method": "GET",
+      "tags": ["Zerodha"]
+    },
+    {
+      "name": "zerodha_session_info",
+      "description": "Get detailed session information including user ID and login time",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      },
+      "endpoint": "/zerodha/session",
+      "method": "GET",
+      "tags": ["Zerodha"]
+    },
+      {
+        "name": "zerodha_user_profile",
+        "description": "Get user profile information from Zerodha account",
+        "parameters": {
+          "type": "object",
+          "properties": {},
+          "required": []
+        },
+        "endpoint": "/zerodha/profile",
+        "method": "GET",
+        "tags": ["Zerodha"]
+      },
+      {
+        "name": "zerodha_mf_holdings",
+        "description": "Get user's mutual fund holdings with portfolio details, P&L, and summary",
+        "parameters": {
+          "type": "object",
+          "properties": {},
+          "required": []
+        },
+        "endpoint": "/zerodha/mf/holdings",
+        "method": "GET",
+        "tags": ["Zerodha"]
+      },
+      {
+        "name": "zerodha_user_margins",
+        "description": "Get user's funds, cash, and margin information for all trading segments (equity and commodity)",
+        "parameters": {
+          "type": "object",
+          "properties": {},
+          "required": []
+        },
+        "endpoint": "/zerodha/margins",
+        "method": "GET",
+        "tags": ["Zerodha"]
+      },
+      {
+        "name": "zerodha_user_margins_segment",
+        "description": "Get user's funds, cash, and margin information for a specific trading segment (equity or commodity)",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "segment": {
+              "type": "string",
+              "enum": ["equity", "commodity"],
+              "description": "Trading segment to get margins for"
+            }
+          },
+          "required": ["segment"]
+        },
+        "endpoint": "/zerodha/margins/{segment}",
+        "method": "GET",
+        "tags": ["Zerodha"]
+      },
+      {
+        "name": "zerodha_logout",
+        "description": "Logout from Zerodha API and invalidate access token. This destroys the API session and requires re-authentication for further interactions.",
+        "parameters": {
+          "type": "object",
+          "properties": {},
+          "required": []
+        },
+        "endpoint": "/zerodha/logout",
+        "method": "POST",
+        "tags": ["Zerodha"]
+      },
+      {
+        "name": "zerodha_place_order",
+        "description": "Place a new trading order with Zerodha. This tool places REGULAR orders. For other varieties (amo, co, iceberg, auction), use the specific variety tools. Comprehensive parameter validation included.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "tradingsymbol": {
+              "type": "string",
+              "description": "Trading symbol of the instrument (e.g., ACC, RELIANCE)"
+            },
+            "exchange": {
+              "type": "string",
+              "enum": ["NSE", "BSE", "NFO", "CDS", "BCD", "MCX"],
+              "description": "Exchange name"
+            },
+            "transaction_type": {
+              "type": "string",
+              "enum": ["BUY", "SELL"],
+              "description": "Buy or sell transaction"
+            },
+            "order_type": {
+              "type": "string",
+              "enum": ["MARKET", "LIMIT", "SL", "SL-M"],
+              "description": "Order type (MARKET for immediate execution, LIMIT for specific price, SL for stop loss)"
+            },
+            "quantity": {
+              "type": "integer",
+              "description": "Quantity to transact (must be > 0)"
+            },
+            "product": {
+              "type": "string",
+              "enum": ["CNC", "NRML", "MIS", "MTF"],
+              "description": "Margin product type (CNC for equity, NRML/MIS for F&O)"
+            },
+            "price": {
+              "type": "string",
+              "description": "Price for LIMIT orders (required for LIMIT orders)"
+            },
+            "trigger_price": {
+              "type": "string",
+              "description": "Trigger price for SL orders (required for SL/SL-M orders)"
+            },
+            "validity": {
+              "type": "string",
+              "enum": ["DAY", "IOC", "TTL"],
+              "description": "Order validity period"
+            },
+            "tag": {
+              "type": "string",
+              "description": "Optional tag to identify the order (max 20 chars)"
+            }
+          },
+          "required": ["tradingsymbol", "exchange", "transaction_type", "order_type", "quantity", "product"]
+        },
+        "endpoint": "/zerodha/orders/regular",
+        "method": "POST",
+        "tags": ["Zerodha"]
+      },
+      {
+        "name": "zerodha_place_amo_order",
+        "description": "Place an After Market Order (AMO) with Zerodha. Comprehensive parameter validation included.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "tradingsymbol": {
+              "type": "string",
+              "description": "Trading symbol of the instrument (e.g., ACC, RELIANCE)"
+            },
+            "exchange": {
+              "type": "string",
+              "enum": ["NSE", "BSE", "NFO", "CDS", "BCD", "MCX"],
+              "description": "Exchange name"
+            },
+            "transaction_type": {
+              "type": "string",
+              "enum": ["BUY", "SELL"],
+              "description": "Buy or sell transaction"
+            },
+            "order_type": {
+              "type": "string",
+              "enum": ["MARKET", "LIMIT", "SL", "SL-M"],
+              "description": "Order type (MARKET for immediate execution, LIMIT for specific price, SL for stop loss)"
+            },
+            "quantity": {
+              "type": "integer",
+              "description": "Quantity to transact (must be > 0)"
+            },
+            "product": {
+              "type": "string",
+              "enum": ["CNC", "NRML", "MIS", "MTF"],
+              "description": "Margin product type (CNC for equity, NRML/MIS for F&O)"
+            },
+            "price": {
+              "type": "string",
+              "description": "Price for LIMIT orders (required for LIMIT orders)"
+            },
+            "trigger_price": {
+              "type": "string",
+              "description": "Trigger price for SL orders (required for SL/SL-M orders)"
+            },
+            "validity": {
+              "type": "string",
+              "enum": ["DAY", "IOC", "TTL"],
+              "description": "Order validity period"
+            },
+            "tag": {
+              "type": "string",
+              "description": "Optional tag to identify the order (max 20 chars)"
+            }
+          },
+          "required": ["tradingsymbol", "exchange", "transaction_type", "order_type", "quantity", "product"]
+        },
+        "endpoint": "/zerodha/orders/amo",
+        "method": "POST",
+        "tags": ["Zerodha"]
+      },
+      {
+        "name": "zerodha_place_co_order",
+        "description": "Place a Cover Order (CO) with Zerodha. Comprehensive parameter validation included.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "tradingsymbol": {
+              "type": "string",
+              "description": "Trading symbol of the instrument (e.g., ACC, RELIANCE)"
+            },
+            "exchange": {
+              "type": "string",
+              "enum": ["NSE", "BSE", "NFO", "CDS", "BCD", "MCX"],
+              "description": "Exchange name"
+            },
+            "transaction_type": {
+              "type": "string",
+              "enum": ["BUY", "SELL"],
+              "description": "Buy or sell transaction"
+            },
+            "order_type": {
+              "type": "string",
+              "enum": ["MARKET", "LIMIT", "SL", "SL-M"],
+              "description": "Order type (MARKET for immediate execution, LIMIT for specific price, SL for stop loss)"
+            },
+            "quantity": {
+              "type": "integer",
+              "description": "Quantity to transact (must be > 0)"
+            },
+            "product": {
+              "type": "string",
+              "enum": ["CNC", "NRML", "MIS", "MTF"],
+              "description": "Margin product type (CNC for equity, NRML/MIS for F&O)"
+            },
+            "price": {
+              "type": "string",
+              "description": "Price for LIMIT orders (required for LIMIT orders)"
+            },
+            "trigger_price": {
+              "type": "string",
+              "description": "Trigger price for SL orders (required for SL/SL-M orders)"
+            },
+            "validity": {
+              "type": "string",
+              "enum": ["DAY", "IOC", "TTL"],
+              "description": "Order validity period"
+            },
+            "tag": {
+              "type": "string",
+              "description": "Optional tag to identify the order (max 20 chars)"
+            }
+          },
+          "required": ["tradingsymbol", "exchange", "transaction_type", "order_type", "quantity", "product"]
+        },
+        "endpoint": "/zerodha/orders/co",
+        "method": "POST",
+        "tags": ["Zerodha"]
+      },
+      {
+        "name": "zerodha_get_orders",
+        "description": "Get all orders for the current day including open, pending, and executed ones. Orders are transient and only live for a day in the system.",
+        "parameters": {
+          "type": "object",
+          "properties": {},
+          "required": []
+        },
+        "endpoint": "/zerodha/orders",
+        "method": "GET",
+        "tags": ["Zerodha"]
+      },
+      {
+        "name": "zerodha_get_order_history",
+        "description": "Get the complete history of an order showing all stages from placement to completion",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "order_id": {
+              "type": "string",
+              "description": "Unique order ID to get history for"
+            }
+          },
+          "required": ["order_id"]
+        },
+        "endpoint": "/zerodha/orders/{order_id}",
+        "method": "GET",
+        "tags": ["Zerodha"]
+      },
+      {
+        "name": "zerodha_get_trades",
+        "description": "Get all trades for the current day generated by all executed orders",
+        "parameters": {
+          "type": "object",
+          "properties": {},
+          "required": []
+        },
+        "endpoint": "/zerodha/trades",
+        "method": "GET",
+        "tags": ["Zerodha"]
+      },
+      {
+        "name": "zerodha_get_order_trades",
+        "description": "Get trades for a specific order showing the trades spawned and executed by that particular order",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "order_id": {
+              "type": "string",
+              "description": "Unique order ID to get trades for"
+            }
+          },
+          "required": ["order_id"]
+        },
+        "endpoint": "/zerodha/orders/{order_id}/trades",
+        "method": "GET",
+        "tags": ["Zerodha"]
+      }
+    ]
+  }

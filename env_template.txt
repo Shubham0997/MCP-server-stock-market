@@ -1,0 +1,12 @@
+# Perplexity API Configuration
+PERPLEXITY_API_KEY=your_perplexity_api_key_here
+
+# Zerodha API Configuration
+ZERODHA_API_KEY=your_zerodha_api_key_here
+ZERODHA_API_SECRET=your_zerodha_api_secret_here
+ZERODHA_REDIRECT_URL=https://localhost:8000/zerodha/callback
+
+# Server Configuration
+FASTAPI_HOST=0.0.0.0
+FASTAPI_PORT=8000
+MCP_SERVER_URL=http://localhost:8000
